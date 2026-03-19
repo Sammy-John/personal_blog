@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title><![CDATA[Sammy John Rawlinson - Blog]]></title>
+        <description><![CDATA[Insights and stories about software development, coding, and tech experiences.]]></description>
+        <link>https://sammyjohnrawlinson.teknabu.com/blog</link>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Thu, 19 Mar 2026 20:29:06 GMT</lastBuildDate>
+        <atom:link href="https://sammyjohnrawlinson.teknabu.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+        <pubDate>Thu, 19 Mar 2026 20:29:06 GMT</pubDate>
+        <language><![CDATA[en]]></language>
+        <ttl>60</ttl>
+        <item>
+            <title><![CDATA[All In on AI]]></title>
+            <description><![CDATA[From cautious adopter to all-in on AI, lessons from real experiments, industry shifts, and why now is the time to build with it.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/all_in/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/all_in/</guid>
+            <pubDate>Thu, 19 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[The Invisible Revolution: Why UX for AI Agents Might Be the Next Frontier]]></title>
+            <description><![CDATA[A reflection on friction, mastery, and the future of digital interfaces in a world increasingly shaped by AI agents.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/agent_ux/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/agent_ux/</guid>
+            <pubDate>Sat, 28 Feb 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)]]></title>
+            <description><![CDATA[A practical reflection on databases, local storage, and why every software project eventually becomes a data problem, whether you plan for it or not.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/local_Storage_cheat/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/local_Storage_cheat/</guid>
+            <pubDate>Wed, 14 Jan 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Productivity Systems: The Good, The Bad and The Ugly]]></title>
+            <description><![CDATA[After years of experimenting with productivity tools and frameworks, I realised the problem wasn’t discipline or effort, it was complexity. This post breaks down the good, the bad, and the ugly of productivity systems in tech, and how shifting from “productive” to intentional work made everything clearer.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Productivity/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Productivity/</guid>
+            <pubDate>Tue, 06 Jan 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[The Next Chapter: Purpose and Direction]]></title>
+            <description><![CDATA[How building studioTeknabu clarified my direction and led me to choose freelancing.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/studioTeknabu/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/studioTeknabu/</guid>
+            <pubDate>Fri, 05 Dec 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Linux for Developers: Beyond Windows]]></title>
+            <description><![CDATA[Jump into coding the right way—by mastering your operating system first! From hands-on PC tinkering to essential system tools, troubleshooting, and optimization.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/linux_for_developers/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/linux_for_developers/</guid>
+            <pubDate>Mon, 25 Aug 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[All About Me: What I've Been Up To the Last 6 Months (June 2025)]]></title>
+            <description><![CDATA[A semi-reflective look at what I've been building, writing, learning, and planning since finishing my studies — from portfolio projects to blogging, branding, and what's next.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/AllAboutMe(June2025)/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/AllAboutMe(June2025)/</guid>
+            <pubDate>Thu, 03 Jul 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Cheatsheets: A Developer's Best Friend]]></title>
+            <description><![CDATA[Cheatsheets aren't just quick references—they're tools for repetition, retention, and learning. Here's why I built my own.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Cheatsheets_best-friend/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Cheatsheets_best-friend/</guid>
+            <pubDate>Wed, 21 May 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[UI/UX: How I Learned To Love Design]]></title>
+            <description><![CDATA[How a developer who once feared design learned to embrace UI/UX—and why it made everything better.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/UIUX/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/UIUX/</guid>
+            <pubDate>Tue, 13 May 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[C#: Programming Fundamentals Gateway]]></title>
+            <description><![CDATA[Using C# to learn logic, structure and object-oriented thinking]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/ProgrammingFundamentals/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/ProgrammingFundamentals/</guid>
+            <pubDate>Mon, 14 Apr 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Where to Start? Build Something you can see- HTML and CSS]]></title>
+            <description><![CDATA[Start with HTML and CSS to learn the fundamentals of structure, design, and instant feedback — the perfect launchpad before diving deeper into development.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/HTML_CSS/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/HTML_CSS/</guid>
+            <pubDate>Tue, 08 Apr 2025 12:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer]]></title>
+            <description><![CDATA[This guide explores the benefits of understanding Windows internals and scripting as a developer — not just for sysadmins, but for anyone serious about automation, tooling, or system-level development.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Windows_UnderTheHood/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Windows_UnderTheHood/</guid>
+            <pubDate>Tue, 25 Mar 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[The Great Terminal Showdown: CMD Vs Bash]]></title>
+            <description><![CDATA[Understand the strengths of Command Prompt, PowerShell, and Bash before diving deeper into development.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/cmdVBash/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/cmdVBash/</guid>
+            <pubDate>Mon, 10 Mar 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Choose a Programming Language: Choose Git, Choose Markdown]]></title>
+            <description><![CDATA[Master the fundamentals of version control and documentation before picking a language.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Choose_Git/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Choose_Git/</guid>
+            <pubDate>Mon, 24 Feb 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Learning to Code: Why you should learn to drive (your computer) first]]></title>
+            <description><![CDATA[Jump into coding the right way—by mastering your operating system first! From hands-on PC tinkering to essential system tools, troubleshooting, and optimization.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/LearnToDrive/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/LearnToDrive/</guid>
+            <pubDate>Mon, 17 Feb 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Building My First PC: A Personal Journey and Guide]]></title>
+            <description><![CDATA[Build your first PC with my personal journey and technical guidance, hands-on tips, troubleshooting insights, and the excitement behind every step of the process.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/MyBuild/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/MyBuild/</guid>
+            <pubDate>Tue, 04 Feb 2025 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[My Journey in Software Development: Year Three – The Final Ascent]]></title>
+            <description><![CDATA[My third year in Software Development, continuing my studies and completing my Bachelor of IT.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Year-Three/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Year-Three/</guid>
+            <pubDate>Tue, 15 Oct 2024 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[My Journey in Software Development: Year Two - The Climb]]></title>
+            <description><![CDATA[My second year in Software Development, finishing my diploma.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Year-Two/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Year-Two/</guid>
+            <pubDate>Mon, 14 Oct 2024 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[My Journey in Software Development: Year One - The Beginning]]></title>
+            <description><![CDATA[The beginning of my journey in Software Development.]]></description>
+            <link>https://sammyjohnrawlinson.teknabu.com/blog/Year-One/</link>
+            <guid isPermaLink="true">https://sammyjohnrawlinson.teknabu.com/blog/Year-One/</guid>
+            <pubDate>Sun, 13 Oct 2024 00:00:00 GMT</pubDate>
+        </item>
+    </channel>
+</rss>

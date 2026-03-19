@@ -33,36 +33,35 @@ function parseMetadata(content) {
 // Configure global marked options
 marked.setOptions({
     gfm: true,        // Enable GitHub Flavored Markdown
-    breaks: true,     // Convert line breaks to <br>
-    smartLists: true, // Use smarter list formatting
-    smartypants: true // Convert quotes and dashes to typographic equivalents
+    breaks: false,    // Let paragraphs & spacing be controlled by Markdown + CSS
+    smartLists: true,
+    smartypants: true
 });
+
 
 const renderer = {
     paragraph(text) {
         if (typeof text !== "string") {
-            // Convert objects to a string if necessary
-            text = text.text || JSON.stringify(text);
+            text = text.text || String(text);
         }
 
         // Handle epigraphs
         if (text.startsWith(":::epigraph")) {
             const content = text.replace(":::epigraph", "").replace(":::", "").trim();
-            // Pass the content through `marked` to process inline Markdown like `**bold**`
             return `<div class="epigraph">${marked.parseInline(content)}</div>`;
         }
 
         // Handle epitaphs
         if (text.startsWith(":::epitaph")) {
             const content = text.replace(":::epitaph", "").replace(":::", "").trim();
-            // Pass the content through `marked` to process inline Markdown like `**bold**`
             return `<div class="epitaph">${marked.parseInline(content)}</div>`;
         }
 
-        // Default paragraph rendering (let `marked` handle inline Markdown)
+        // ✅ Parse inline markdown (strong/em/links/code) for paragraphs
         return `<p>${marked.parseInline(text)}</p>`;
     },
 };
+
 
 // Apply the custom renderer
 marked.use({ renderer });
@@ -73,11 +72,14 @@ marked.use({ renderer });
 function generatePostHTML(post, markdownContent) {
     const metadataPattern = /---[\s\S]*?---/;
     const markdownWithoutMetadata = markdownContent.replace(metadataPattern, '').trim();
-    const htmlContent = marked(markdownWithoutMetadata);
+    let htmlContent = marked(markdownWithoutMetadata);
+
+    // Defensively strip a leading <h1> from the markdown content
+    htmlContent = htmlContent.replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '');
 
     // Generate the Table of Contents and updated HTML content with IDs
     const { toc, updatedContent } = generateAsideNavigation(htmlContent);
-
+            
     // Define the Open Graph and Twitter meta tags
     const ogMetaTags = `
         <meta property="og:title" content="${post.title}" />
@@ -100,6 +102,15 @@ function generatePostHTML(post, markdownContent) {
             <title>${post.title}</title>
             <link rel="stylesheet" href="../styles.css">
             ${ogMetaTags}
+            <!-- Google tag (gtag.js) -->
+                <script async src="https://www.googletagmanager.com/gtag/js?id=G-546LGV67DR"></script>
+                <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-546LGV67DR');
+                </script>
         </head>
         <body>
             <div class="container">
@@ -186,6 +197,12 @@ function generateAsideNavigation(htmlContent) {
 
     headings.each((index, heading) => {
         const id = `heading-${index}`; // Generate unique ID
+        const level = $(heading).get(0).tagName; // Get the tag level (h2, h3, etc.)
+
+        if (level === 'h2') {
+            $(heading).addClass('post-heading'); // Add the class for h2 tags
+        }
+
         $(heading).attr('id', id); // Add the ID to the heading
         toc += `<li><a href="#${id}">${$(heading).text()}</a></li>`; // Add link to ToC
     });
@@ -268,7 +285,15 @@ function generateHomepageHTML(posts) {
     <link rel="preload" href="images/neonbackground.webp" as="image">
     <link rel="preload" href="images/me.jpg" as="image">
     <link rel="icon" href="https://sammyjohnrawlinson.teknabu.com/blog/images/favicon/favicon.ico">
+    <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-546LGV67DR"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
 
+        gtag('config', 'G-546LGV67DR');
+        </script>
 </head>            
 <body>
     <main>
@@ -282,7 +307,7 @@ function generateHomepageHTML(posts) {
                             <li><a href="#blog-list">Blog Posts</a></li>
                             <li><a href="#contact">Contact</a></li>
                             <li><a href="https://sammyjohnrawlinson.teknabu.com/cv">Resume</a></li>
-                            <li><a href="#portfolio">Portfolio</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/portfolio/">Portfolio</a></li>
                         </ul>
                 </nav>
             </header>
@@ -440,7 +465,36 @@ function copyImages() {
     });
 }
 
-                  
+const RSS = require('rss');
+
+function generateRSSFeed(posts) {
+    const feed = new RSS({
+        title: "Sammy John Rawlinson - Blog",
+        description: "Insights and stories about software development, coding, and tech experiences.",
+        feed_url: "https://sammyjohnrawlinson.teknabu.com/blog/rss.xml",
+        site_url: "https://sammyjohnrawlinson.teknabu.com/blog",
+        language: "en",
+        pubDate: new Date().toUTCString(),
+        ttl: 60,
+    });
+
+    posts.forEach(post => {
+        if (!post.title || !post.date || !post.summary) return;
+
+        feed.item({
+            title: post.title,
+            description: post.summary,
+            url: `https://sammyjohnrawlinson.teknabu.com/blog/${post.file}`,
+            date: new Date(post.date),
+        });
+    });
+
+    const rssXML = feed.xml({ indent: true });
+    fs.writeFileSync(path.join(outputDir, 'rss.xml'), rssXML, 'utf8');
+    console.log('✅ RSS feed generated: rss.xml');
+}
+
+
 function generateBlog() {
     const postsMetadata = [];
 
@@ -488,9 +542,11 @@ function generateBlog() {
     const homepageHTML = generateHomepageHTML(postsMetadata);
     fs.writeFileSync(path.join(outputDir, 'index.html'), homepageHTML, 'utf8');
 
+    // Generate RSS feed
+    generateRSSFeed(postsMetadata);
+
     console.log('Blog site generated successfully.');
 }
-
 
 
 

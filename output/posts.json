@@ -1,10 +1,122 @@
 [
   {
-    "title": "My Journey in Software Development: Year One - The Beginning",
+    "title": "All In on AI",
+    "date": "2026-03-19",
+    "summary": "From cautious adopter to all-in on AI, lessons from real experiments, industry shifts, and why now is the time to build with it.",
+    "image": "images/all-in.webp",
+    "file": "all_in/"
+  },
+  {
+    "title": "The Invisible Revolution: Why UX for AI Agents Might Be the Next Frontier",
+    "date": "2026-02-28",
+    "summary": "A reflection on friction, mastery, and the future of digital interfaces in a world increasingly shaped by AI agents.",
+    "image": "images/invisible-revolution.webp",
+    "file": "agent_ux/"
+  },
+  {
+    "title": "Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)",
+    "date": "2026-01-14",
+    "summary": "A practical reflection on databases, local storage, and why every software project eventually becomes a data problem, whether you plan for it or not.",
+    "image": "images/localstorage.webp",
+    "file": "local_Storage_cheat/"
+  },
+  {
+    "title": "Productivity Systems: The Good, The Bad and The Ugly",
+    "date": "2026-01-06",
+    "summary": "After years of experimenting with productivity tools and frameworks, I realised the problem wasn’t discipline or effort, it was complexity. This post breaks down the good, the bad, and the ugly of productivity systems in tech, and how shifting from “productive” to intentional work made everything clearer.",
+    "image": "images/good-bad-ugly.webp",
+    "file": "Productivity/"
+  },
+  {
+    "title": "The Next Chapter: Purpose and Direction",
+    "date": "2025-12-05",
+    "summary": "How building studioTeknabu clarified my direction and led me to choose freelancing.",
+    "image": "images/studioTeknabu.webp",
+    "file": "studioTeknabu/"
+  },
+  {
+    "title": "Linux for Developers: Beyond Windows",
+    "date": "2025-08-25",
+    "summary": "Jump into coding the right way—by mastering your operating system first! From hands-on PC tinkering to essential system tools, troubleshooting, and optimization.",
+    "image": "images/linux-windows.webp",
+    "file": "linux_for_developers/"
+  },
+  {
+    "title": "All About Me: What I've Been Up To the Last 6 Months (June 2025)",
+    "date": "2025-07-03",
+    "summary": "A semi-reflective look at what I've been building, writing, learning, and planning since finishing my studies — from portfolio projects to blogging, branding, and what's next.",
+    "image": "images/AllAboutMe_June2025.webp",
+    "file": "AllAboutMe(June2025)/"
+  },
+  {
+    "title": "Cheatsheets: A Developer's Best Friend",
+    "date": "2025-05-21",
+    "summary": "Cheatsheets aren't just quick references—they're tools for repetition, retention, and learning. Here's why I built my own.",
+    "image": "images/cheatsheets_best_friend.webp",
+    "file": "Cheatsheets_best-friend/"
+  },
+  {
+    "title": "UI/UX: How I Learned To Love Design",
+    "date": "2025-05-13",
+    "summary": "How a developer who once feared design learned to embrace UI/UX—and why it made everything better.",
+    "image": "images/UIUX.webp",
+    "file": "UIUX/"
+  },
+  {
+    "title": "C#: Programming Fundamentals Gateway",
+    "date": "2025-04-14",
+    "summary": "Using C# to learn logic, structure and object-oriented thinking",
+    "image": "images/csharpgateway.webp",
+    "file": "ProgrammingFundamentals/"
+  },
+  {
+    "title": "Where to Start? Build Something you can see- HTML and CSS",
+    "date": "2025-04-9",
+    "summary": "Start with HTML and CSS to learn the fundamentals of structure, design, and instant feedback — the perfect launchpad before diving deeper into development.",
+    "image": "images/HTML.webp",
+    "file": "HTML_CSS/"
+  },
+  {
+    "title": "Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer",
+    "date": "2025-03-25",
+    "summary": "This guide explores the benefits of understanding Windows internals and scripting as a developer — not just for sysadmins, but for anyone serious about automation, tooling, or system-level development.",
+    "image": "images/underthehood.webp",
+    "file": "Windows_UnderTheHood/"
+  },
+  {
+    "title": "The Great Terminal Showdown: CMD Vs Bash",
+    "date": "2025-03-10",
+    "summary": "Understand the strengths of Command Prompt, PowerShell, and Bash before diving deeper into development.",
+    "image": "images/cmdVbash.webp",
+    "file": "cmdVBash/"
+  },
+  {
+    "title": "Choose a Programming Language: Choose Git, Choose Markdown",
+    "date": "2025-02-24",
+    "summary": "Master the fundamentals of version control and documentation before picking a language.",
+    "image": "images/choose_git.webp",
+    "file": "Choose_Git/"
+  },
+  {
+    "title": "Learning to Code: Why you should learn to drive (your computer) first",
+    "date": "2025-02-17",
+    "summary": "Jump into coding the right way—by mastering your operating system first! From hands-on PC tinkering to essential system tools, troubleshooting, and optimization.",
+    "image": "images/driving_computer.webp",
+    "file": "LearnToDrive/"
+  },
+  {
+    "title": "Building My First PC: A Personal Journey and Guide",
+    "date": "2025-02-04",
+    "summary": "Build your first PC with my personal journey and technical guidance, hands-on tips, troubleshooting insights, and the excitement behind every step of the process.",
+    "image": "images/mybuild.webp",
+    "file": "MyBuild/"
+  },
+  {
+    "title": "My Journey in Software Development: Year Three – The Final Ascent",
     "date": "2024-10-15",
-    "summary": "The beginning of my journey in Software Development.",
-    "image": "images/year-one-journey.webp",
-    "file": "Year-One/"
+    "summary": "My third year in Software Development, continuing my studies and completing my Bachelor of IT.",
+    "image": "images/year-three-journey.webp",
+    "file": "Year-Three/"
   },
   {
     "title": "My Journey in Software Development: Year Two - The Climb",
@@ -14,10 +126,10 @@
     "file": "Year-Two/"
   },
   {
-    "title": "My Journey in Software Development: Year Three – The Final Ascent",
+    "title": "My Journey in Software Development: Year One - The Beginning",
     "date": "2024-10-13",
-    "summary": "My third year in Software Development, continuing my studies and completing my Bachelor of IT.",
-    "image": "images/year-three-journey.webp",
-    "file": "Year-Three/"
+    "summary": "The beginning of my journey in Software Development.",
+    "image": "images/year-one-journey.webp",
+    "file": "Year-One/"
   }
 ]
