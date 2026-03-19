@@ -601,20 +601,32 @@ article {
     background: var(--color-background);
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
+    margin: 20px auto;          /* center + add top spacing */
+    max-width: 70ch;            /* readable line length */
+    line-height: 1.7;           /* slightly looser for long-form text */
 }
 
-article header h1 {
-    font-size: 2rem;
-    color: var(--color-primary);
-    margin-bottom: 10px;
+article p {
+    margin: 0 0 1.4rem;         /* space after each paragraph */
+    color: var(--color-text);
 }
 
-article header p {
-    color: var(--color-grey-dark);
-    font-size: 0.9rem;
-    margin-bottom: 15px;
+article h2,
+article h3 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.8rem;
 }
+
+article ul,
+article ol {
+    margin: 0 0 1.4rem 1.5rem;  /* indent + space after list */
+    padding-left: 1.2rem;
+}
+
+article li + li {
+    margin-top: 0.25rem;        /* slight space between list items */
+}
+
 
 article img {
     max-width: 100%;
@@ -626,6 +638,20 @@ article .content {
     line-height: 1.6;
     color: var(--color-text);
 }
+
+article blockquote {
+    margin: 2rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid var(--color-primary);
+    background-color: var(--color-alt-background);
+    font-style: italic;
+    color: var(--color-grey-dark);
+}
+
+article blockquote p {
+    margin: 0;   /* blockquote already has padding; don’t add extra */
+}
+
 
 
 .placeholder {
@@ -1052,5 +1078,19 @@ article .content {
     .epigraph footer,
     .epitaph footer {
         font-size: 0.8rem;
+    }
+}
+
+.post-heading {
+  scroll-margin-top: 90px; /* adjust to your fixed header height */
+  margin-top: 2.2rem;      /* normal spacing between sections */
+  padding-top: 0;          /* remove the big gap */
+  font-size: 1.5rem;       /* keep if you want */
+}
+
+@media (max-width: 480px) {
+    article img {
+        max-width: 90%;
+        margin: 0 auto 20px auto;
     }
 }

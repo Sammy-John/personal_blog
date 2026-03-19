@@ -1,0 +1,239 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)</title>
+            <link rel="stylesheet" href="../styles.css">
+            
+        <meta property="og:title" content="Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)" />
+        <meta property="og:description" content="A practical reflection on databases, local storage, and why every software project eventually becomes a data problem, whether you plan for it or not." />
+        <meta property="og:image" content="https://sammyjohnrawlinson.teknabu.com/blog/images/localstorage.webp" />
+        <meta property="og:url" content="https://sammyjohnrawlinson.teknabu.com/blog/local_Storage_cheat/" />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)" />
+        <meta name="twitter:description" content="A practical reflection on databases, local storage, and why every software project eventually becomes a data problem, whether you plan for it or not." />
+        <meta name="twitter:image" content="https://sammyjohnrawlinson.teknabu.com/blog/images/localstorage.webp" />
+    
+            <!-- Google tag (gtag.js) -->
+                <script async src="https://www.googletagmanager.com/gtag/js?id=G-546LGV67DR"></script>
+                <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-546LGV67DR');
+                </script>
+        </head>
+        <body>
+            <div class="container">
+                <header id="main-header" class="header">
+                    <h1 id="site-title">Sammy John Rawlinson</h1>
+                    <nav>
+                        <div class="burger-menu" aria-expanded="false" role="button" tabindex="0">☰</div>
+                        <ul id="nav-links">
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#about">About</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#blog-list">Blog Posts</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#contact">Contact</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/cv">Resume</a></li>
+                            <li><a href="index.html#portfolio">Portfolio</a></li>
+                        </ul>
+                    </nav>
+                </header>
+                <nav class="breadcrumbs">
+                    <a href="../">Blog</a> &gt; Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)
+                </nav>
+                <main>
+                    <article>
+                        <header>
+                            <h1>Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)</h1>
+                            <p>2026-01-14</p>
+                            <img src="../images/localstorage.webp" alt="Every Project Is a Data Problem(Local Storage Is How We Pretend It Isn’t)" loading="lazy">
+                        </header>
+                        <aside class="toc">
+                            <h2>Table of Contents</h2>
+                            <ul><li><a href="#heading-0">Intro - Premature moment of joy</a></li><li><a href="#heading-1">Learning V Reality</a></li><li><a href="#heading-2">Choosing a Database</a></li><li><a href="#heading-3">SQLite</a></li><li><a href="#heading-4">MySQL</a></li><li><a href="#heading-5">PostgreSQl</a></li><li><a href="#heading-6">Backend-as-a-service</a></li><li><a href="#heading-7">So, Where does local storage fit?</a></li><li><a href="#heading-8">Closing Thoughts</a></li></ul> <!-- Table of Contents -->
+                        </aside>
+                        <h2 class="post-heading" id="heading-0">Intro - Premature moment of joy</h2>
+<p>Every project starts the same way. 
+You have an idea. 
+You build the idea. 
+You build the user interface 
+You have a button that does something useful. </p><p>The data is there.</p><p>Sucess. Job Done.</p><p>For a lot of software, that's technically sucess. Most applications are, at their  core, just CRUD containers.</p><blockquote>
+<p>Create &gt; Read &gt; Update &gt; Delete</p></blockquote>
+<p>If those four things work, the app <em>"works"</em>. </p><p>But thats just the icing on the cake, it doesn't tell you whether the cake is edible.</p><h2 class="post-heading" id="heading-1">Learning V Reality</h2>
+<p>When you begin learning databases it feels very academic.</p><ul>
+<li>Data Modelling</li>
+<li>Entity-Relationship Diagram (ERD)</li>
+<li>Entities and Attributes</li>
+<li>Primary Keys</li>
+<li>Table Relationships</li>
+<li>Normalisation</li>
+<li>Relational Data Modelling</li>
+</ul>
+<p>You learn databases through careful modelling and structures. You build software by solving problems in front of you. </p><p>But the moment you create data, it takes on a life of its own and demands to know:</p><ul>
+<li>Who Owns this?</li>
+<li>How long should it live?</li>
+<li>What happens when its wrong?</li>
+<li>Whos allowed to touch it?</li>
+<li>What breaks if it changes?</li>
+</ul>
+<p>You stop asking where did I store the data and Now this data exists what am I responsible for.</p><p>Once you’re thinking in those terms, the old question becomes impossible to answer:</p><p><em>What database should I use?</em></p><p>The database was never the real question.</p><h2 class="post-heading" id="heading-2">Choosing a Database</h2>
+<p>I've tried several different data stores and whats important isn't how they worked but what they revealed.</p><h3 id="heading-3">SQLite</h3>
+<p>SQLite is a lightweight database that stores all its data in a single file. There's no seperate database server running in the background. The application reads from and writes to that file directly. </p><p>From a user's point of view, it behaves like a <em>"real"</em> database.</p><p><strong>Strengths</strong></p><p>SQLite is reliable and predictable:</p><ul>
+<li>data belongs to one application</li>
+<li>data needs to be persistent between runs</li>
+<li>simplicity matters more than scale</li>
+</ul>
+<p>Because everything lives in one place, it's easy to understand whats happening and where the data actually is.</p><p><strong>Weaknesses</strong></p><p>SQLite isn't designed for busy shared systems:</p><ul>
+<li>lots of people need to use the data at the same time</li>
+<li>the database needs to live seperately from the application</li>
+<li>the project grows into a multi-user service</li>
+</ul>
+<p><strong>Experience</strong></p><p>Most of my experience came through Django, where it's the default database.
+Its a good starting point to understand web apps without making a architecture decision. You can focus on building features and the data is already stored in a structured, consistent way.</p><p><strong>Best Use Cases</strong></p><ul>
+<li>small web applications (contact forms, blog comments, basic user accounts)</li>
+<li>internal tools (admin dashboard, reporting tool, internal trackers on same machine or server)</li>
+<li>personal projects (learning apps or utilites skipping infrastructure)</li>
+<li>early-stage projects (prototypes or MVPs without shared access)</li>
+</ul>
+<h3 id="heading-4">MySQL</h3>
+<p>MySQL is a server-based relational database. Unlike SQLite, the database runs as its own service, seperate from the application, and applications connect to it rather than accessing a local file.</p><p><strong>Strengths</strong></p><p>MySQL's strength is when data needs to be shared and is widely supported and available on most hositng platforms, making it a common choice in production.</p><ul>
+<li>multiple users accessing the same data</li>
+<li>applications running on more than one machine</li>
+<li>data that needs to be central and always available</li>
+</ul>
+<p><strong>Weaknesses</strong></p><ul>
+<li>it needs to be installed, configured and maintained</li>
+<li>the database becomes a seperate dependancy</li>
+<li>changes to data structure require more care</li>
+</ul>
+<p><strong>Experience</strong></p><p>Most of my experience as come throgh the way its hosted over its long-term functionality in experimentiation. Exploring different platforms and hosting methods I've touched on it, without forming fully completed web applications suitable for deployment.</p><blockquote>
+<p>Hosting Dashboards - phpMyAdmin</p></blockquote>
+<blockquote>
+<p>Local Development Installs - XAMPP, WAMP</p></blockquote>
+<blockquote>
+<p>Container-based setups - Docker</p></blockquote>
+<blockquote>
+<p>Managed Cloud Services - Amazon RDS, Google Cloud SQL, Azure Database for MySQL</p></blockquote>
+<p>No matter how it's hosted, MySQL is when data stops living inside the app and starts living in the greater environment.</p><p>Think of MySQL as <em>The Final Boss</em> 
+By the time you reach it, the game is no longer a tutorial.You’re dealing with real users, real data, and real consequences.</p><p><strong>Best Use Cases</strong></p><ul>
+<li>traditional web applications (content managed sites, e-commerce, business with user accounts and admin panels)</li>
+<li>multi-user systems (booking systems or shared dashboards)</li>
+<li>hosted apps with shared data (An app where multiple users need to see and update the same data, like bookings, orders, or shared records.)</li>
+<li>projects moving from local to production (A side project that worked locally during development but required a central database once it was deployed online.)</li>
+</ul>
+<h3 id="heading-5">PostgreSQl</h3>
+<p>PostgreSQL is a server-based relational database, similar to MySQL, but more hands on.
+Rather than something mostly managed through hosting dashboards, PostgreSQL lives closer to your system. You install it, run it and interact with it directly.</p><p><strong>Strengths</strong></p><ul>
+<li>strong data integrity and consistency</li>
+<li>clear, predictable behaviour</li>
+<li>well-suited to complex or evolving data</li>
+</ul>
+<p><strong>Weaknesses</strong></p><ul>
+<li>steeper learning curve</li>
+<li>less "set and forget" than some hosting setups</li>
+<li>changes tend to require more thought</li>
+</ul>
+<p><strong>Experience</strong></p><p>Most of my experience has been managing directly on my system rather than via hosting dashboards.</p><p>Using command line becomes the way of interaction. Creating databases, running queries, inspecting data and managing changes.</p><p>You're not clicking around a UI with many features you may not use or understand.
+You're working directly with the database.</p><p>I have enjoyed this more, as it feels more controlled and closer to the system.</p><p><strong>Best Use Cases</strong></p><ul>
+<li>applications with complex data models (Users, Roles, Permissions, Orders and Audit logs)</li>
+<li>projects where data integrity matters (Financial Transactions, app submissions, historical logs)</li>
+<li>systems that evolve over time (New Features added regularly- adding new user roles, workflows or reporting requirements)</li>
+<li>comfort working closer to the system (SaaS Backends, Internal platforms still ongoing development, long-lived products)</li>
+</ul>
+<p><strong>MongoDB</strong></p><p>MongoDB is a non-SQL, document-based database. Instead of tables and rows, data is stored as flexible documents that can vary in shape. </p><p>It's often presented as a modern alternative to traditional relational databases, especially alongside JavaScript-heavy stacks.</p><p><strong>Strengths</strong></p><ul>
+<li>data doesn't need a fixed structure upfront</li>
+<li>changes to data shape are easy early on</li>
+<li>works naturally with JSON-style data</li>
+<li>fast to iterate for frontend-driven projects</li>
+</ul>
+<p><strong>Weaknesses</strong></p><ul>
+<li>less structure means fewer guardrails</li>
+<li>data shape can drift over time</li>
+<li>relationships are harder to reason about</li>
+</ul>
+<p><strong>Experience</strong></p><p>My exposure to MongoDB came mainly through the MERN stack. Pre-AI, it was heavily promoted as the <em>shiny new option</em>, especially in JavaScript-focused ecosystems. Since then, the focus has shifted toward tools and approaches that favour clearer structure. Things like PostgreSQL, SQLite, and platforms such as Supabase that build on relational foundations.</p><p>I found MongoDB harder to learn in practice. Managing data through route handling and hosted dashboards made it feel distant compared to databases I could interact with more directly.</p><p>The flexibility was obvious, but the benefits were less so at this stage. While learning, structure made it easier for me to reason about data and understand how systems fit together.</p><p>I expect I’ll come back to MongoDB later. It feels like a tool that makes more sense once your understanding of data, and when to relax structure, has matured.</p><p><strong>Best Use Cases</strong></p><ul>
+<li>projects where data shape is highly variable (User generated content such as forms, surveys or profiles with changing fields)</li>
+<li>early-stage experimentation (prototyping without knowing data structure)</li>
+<li>applications prioritising felxibility over strict structure (content-heavy app or API such as CMS like system or feature-flag service)</li>
+</ul>
+<h3 id="heading-6">Backend-as-a-service</h3>
+<p>Supabase and Firebase sit in a different category alogether. They're backend platforms, not just databases. Bundling data storage with authentication, file stroage and APIs.</p><p><strong>Strengths</strong></p><ul>
+<li>authentication out of the box</li>
+<li>media storage for images and videos</li>
+<li>APIs generated automatically</li>
+<li>minimal setup to get something usable.</li>
+</ul>
+<p><strong>Weaknesses</strong></p><ul>
+<li>database becomes less visible</li>
+<li>data access is often routed through platform-specific logic</li>
+<li>behaviour can feel indirect or hidden</li>
+</ul>
+<p><strong>Experience</strong></p><p>My experience with Firebase came mostly through learning mobile app development with React Native. WHile it made certain things easy early on, I ran into similar issues to MongoDB. Data access being heavily tied to routing and platform-specific patterns taht made it harder to reason about. Now more matured as a developer I can see the benefits I missed first time round.</p><p>Supabase felt more approachable. It's heavily recommended now alongside AI-assited development. The PostgreSQL foundation makes the data model easier to understand. Even with added services layered on top, th eunderlying structure feels familiar.</p><p><strong>Best Use Cases</strong></p><ul>
+<li>apps that need authentication quickly (startup MVP or internal tool with authentication)</li>
+<li>projects with image or video storage</li>
+<li>rapid prototyping and demos (proof of concept or demo)</li>
+<li>teams that want backends without building them (small teams or solo developers focusing on frontend or product features)</li>
+</ul>
+<h2 class="post-heading" id="heading-7">So, Where does local storage fit?</h2>
+<p>Local storage is the cheat.</p><p>And that's not an insult, it's the point.</p><p>Local storage wih when you aren't ready to answer questions about ownership, lifespan, or correctness. When you want something to just work.</p><p>It lets you:</p><ul>
+<li>move fast</li>
+<li>avoid infrastructure</li>
+<li>skip commitment</li>
+<li>reset without consequence</li>
+</ul>
+<p>Early, on thats exactly what you want. It makes todays problem, tomorrows feature. Everything is disposable and easy to undo. Find the issues early.</p><p>It only becomes an issue and liability when the data needs to:</p><ul>
+<li>survive changes</li>
+<li>be trusted</li>
+<li>be shared</li>
+<li>mean the same tomorrow as it does today.</li>
+</ul>
+<h2 class="post-heading" id="heading-8">Closing Thoughts</h2>
+<p>Every project is a data problem.</p><p>Some just delay admitting it.</p><p>Learning databases teaches you how data <em>should</em> look.
+Building software teaches you how data actually behaves.</p><p>Local Storage is how we pretend that we don't need to know <em>where</em> data lives and can figure out <em>what responsibilty do we have with it</em></p><p>Build it First.
+Figure it out Second.
+Secure before sharing.</p> <!-- Main blog post content -->
+                    </article>
+                </main>
+                <footer class="site-footer">
+                    <div class="footer-left">
+                        <h4>Contact</h4>
+                        <a href="mailto:sjr.dev@protonmail.com" class="email-link" aria-label="Send an email to Sammy John Rawlinson at sjr.dev@protonmail.com">
+                            <i class="fas fa-envelope"></i> sjr.dev@protonmail.com
+                        </a>
+                    </div>
+                    <div class="footer-right">
+                        <h4>Follow</h4>
+                        <div class="social-links">
+                            <a href="https://x.com/nabu_tech" target="_blank" aria-label="Follow us on Twitter">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="https://www.linkedin.com/in/sammyjohnrawlinson/" target="_blank" aria-label="Follow us on LinkedIn">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/Sammy-John" target="_blank" aria-label="Follow us on GitHub">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <div class="footer-address">
+                            <p>&copy; 2024</p>
+                            <div class="logo-container">
+                                <div class="logo-static" aria-hidden="true"></div>
+                                <p class="logo-text-static">
+                                    <span>e</span><span>k</span><span>N</span><span>a</span><span>b</span><span>u</span>
+                                </p>
+                            </div>
+                            <p>All Rights Reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <script src="../scripts.js"></script>
+        </body>
+        </html>
+    

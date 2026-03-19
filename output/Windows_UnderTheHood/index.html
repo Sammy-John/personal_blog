@@ -1,0 +1,460 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer</title>
+            <link rel="stylesheet" href="../styles.css">
+            
+        <meta property="og:title" content="Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer" />
+        <meta property="og:description" content="This guide explores the benefits of understanding Windows internals and scripting as a developer — not just for sysadmins, but for anyone serious about automation, tooling, or system-level development." />
+        <meta property="og:image" content="https://sammyjohnrawlinson.teknabu.com/blog/images/underthehood.webp" />
+        <meta property="og:url" content="https://sammyjohnrawlinson.teknabu.com/blog/Windows_UnderTheHood/" />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer" />
+        <meta name="twitter:description" content="This guide explores the benefits of understanding Windows internals and scripting as a developer — not just for sysadmins, but for anyone serious about automation, tooling, or system-level development." />
+        <meta name="twitter:image" content="https://sammyjohnrawlinson.teknabu.com/blog/images/underthehood.webp" />
+    
+            <!-- Google tag (gtag.js) -->
+                <script async src="https://www.googletagmanager.com/gtag/js?id=G-546LGV67DR"></script>
+                <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-546LGV67DR');
+                </script>
+        </head>
+        <body>
+            <div class="container">
+                <header id="main-header" class="header">
+                    <h1 id="site-title">Sammy John Rawlinson</h1>
+                    <nav>
+                        <div class="burger-menu" aria-expanded="false" role="button" tabindex="0">☰</div>
+                        <ul id="nav-links">
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#about">About</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#blog-list">Blog Posts</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/blog/index.html#contact">Contact</a></li>
+                            <li><a href="https://sammyjohnrawlinson.teknabu.com/cv">Resume</a></li>
+                            <li><a href="index.html#portfolio">Portfolio</a></li>
+                        </ul>
+                    </nav>
+                </header>
+                <nav class="breadcrumbs">
+                    <a href="../">Blog</a> &gt; Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer
+                </nav>
+                <main>
+                    <article>
+                        <header>
+                            <h1>Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer</h1>
+                            <p>2025-03-25</p>
+                            <img src="../images/underthehood.webp" alt="Windows under the Hood: Benefits of understanding the OS and Scripting for a Developer" loading="lazy">
+                        </header>
+                        <aside class="toc">
+                            <h2>Table of Contents</h2>
+                            <ul><li><a href="#heading-0">Introduction</a></li><li><a href="#heading-1">Why Learn Windows Internals and Scripting as a Developer</a></li><li><a href="#heading-2">Windows Registry and Configuration Management</a></li><li><a href="#heading-3">Pro-Tip:</a></li><li><a href="#heading-4">File Systems and Permissions</a></li><li><a href="#heading-5">File Systems and Permissions (a.k.a NTFS and its bag of tricks)</a></li><li><a href="#heading-6">Pro Tip:</a></li><li><a href="#heading-7">Processes, Threads, and Background Services</a></li><li><a href="#heading-8">Pro Tip:</a></li><li><a href="#heading-9">Task Management and System Monitoring</a></li><li><a href="#heading-10">Pro Tip:</a></li><li><a href="#heading-11">Event Logging and Diagnostics</a></li><li><a href="#heading-12">Pro Tip:</a></li><li><a href="#heading-13">CMD, PowerShell, and Windows Terminal</a></li><li><a href="#heading-14">Pro Tip:</a></li><li><a href="#heading-15">File and System Commands Every Developer Should Know</a></li><li><a href="#heading-16">Scripting Tools Brakdown</a></li><li><a href="#heading-17">Pro Tip:</a></li><li><a href="#heading-18">Final Thoughts</a></li><li><a href="#heading-19">Recommended Learning Resources</a></li><li><a href="#heading-20">System Developer Roles</a></li><li><a href="#heading-21">Pathway</a></li><li><a href="#heading-22">Certifications</a></li></ul> <!-- Table of Contents -->
+                        </aside>
+                        <h2 class="post-heading" id="heading-0">Introduction</h2>
+<p>Most developers’ first encounter with coding often starts with a simple search: <em>“how to center a div”</em> — well before the days of AI-powered tools, flexbox, or CSS grid. Naturally, many aspiring developers begin envisioning careers in web development, back-end engineering, or full-stack development, diving straight into popular programming languages and frameworks like JavaScript, Python, React, or Node.js.</p><p>However, one often overlooked yet incredibly valuable path is <strong>system development</strong> — a less glamorous but deeply impactful choice that provides a solid, foundational understanding of how computers and operating systems actually work under the hood. This skillset opens doors to career paths such as <strong>DevOps engineers</strong>, <strong>system administrators</strong>, <strong>site reliability engineers (SREs)</strong>, <strong>infrastructure specialists</strong>, <strong>security engineers</strong>, and <strong>cloud architects</strong>. But heres the kicker: understanding whats going on <em>beneath</em> your beautiful GUI buttons and flashy VSCode themes is a game-changer. Windows isnt just a screen you click around on- its a rich, scriptable, deeply customizable operating system. And this knowledge goes far beyond those roles — even web developers, backend engineers, and software architects benefit immensely from knowing how the underlying system behaves.</p><h2 class="post-heading" id="heading-1">Why Learn Windows Internals and Scripting as a Developer</h2>
+<p>Your Operating is your main workspace- it's where you do everything. Whether you're writing code, taking notes, replying to emails, joining meetings, running different tools, installing packages, setting up environments, configuring dependencies - it all happens on your computer. When you understand how your system actually works, you can do so much more. Errors, bugs, or setup issues won't feel like end of the world scenarios - you will know where to look, what to check, and how to fix. </p><p>Benefits are:</p><ul>
+<li>💻 <strong>Efficient System Management</strong>
+→ You’ll know how to configure settings, manage files, install software properly, and fix issues. Checking task manager, startup apps and system settings to speed up a slow system.</li>
+<li>⚙️ <strong>Automation of Repetitive Tasks</strong>
+→ Save time by writing scripts that can automatically back up files, clean folders, install software, or run regular tasks — like scheduling a script to organize your downloads folder daily or backup project files every evening.</li>
+<li>📈 <strong>Boosted Productivity</strong>
+→ By automating routine work and customizing your system. Automatically launch your tools and open project folders with a single script instead of doing it manually every day.</li>
+<li>🔐 <strong>Improved Security and Compliance</strong>
+→ Learn how to set permissions, run updates, and automate security tasks. Use a script to regularly check for system updates or lock down access to sensitive folders.</li>
+<li>🛠 <strong>Faster Troubleshooting and Diagnostics</strong>
+→ Diagnose and fix issues quickly with better system knowledge and simple scripts.Run a script to check disk usage, system logs, or network connectivity when something goes wrong.</li>
+<li>📂 <strong>Better System Customization</strong>
+→ Tailor your system to your workflow and preferences.Set up a custom startup routine that opens your workspace, sets environment variables, and starts essential services.</li>
+<li>🌐 <strong>Scalable IT or DevOps Administration</strong>
+→ Manage multiple systems or environments efficiently through scripting. Deploy software or apply updates across multiple machines with one PowerShell script.</li>
+<li>🔄 <strong>Better Integration with Tools and Workflows</strong>
+→ Understand how tools connect and streamline your development setup. Add tools to your system PATH or automate testing scripts that work with your code editor or version control.</li>
+<li>📚 <strong>Foundation for Advanced Tech Skills</strong>
+→ Build core knowledge that supports more advanced areas like DevOps, cloud, and infrastructure. Prepares you for working with Active Directory, CI/CD pipelines, or automation in Azure and AWS.</li>
+</ul>
+<h2 class="post-heading" id="heading-2">Windows Registry and Configuration Management</h2>
+<p>The <strong>Windows Registry</strong> is like the brain of the operating system - a vast, confusing database where system and application settings live. Its packed with keys and values that control everything from how your desktop looks and software behaves.
+It is very intimidating - full of paths like ``HKEY_LOCAL_MACHINE\SOFTWARE\Something\YouNeverHeardOf`. But once you learn how to navigate and manage safely, it becomes a powerful tool.</p><ul>
+<li><strong>Customize System Behaviour</strong> Go beyond the limitations of the GUI- tweak hidden stettings, disable unwanted features, or configure performance options.<ul>
+<li>Turn off unnecessary features for better performance and security like telemetry, Cortana or unused background services.</li>
+<li>Set default browser or file associations. Open your <code>.html </code>files with your preffered code editor instead of browser, or make <code>.ps1</code> scripts ope in terminal</li>
+<li>Customize right-click menu options(context menu) by removing clutter or adding quick access to favourite tools like "Open in VS code" when you right-click a folder.</li>
+</ul>
+</li>
+<li><strong>Automate Configuration Changes</strong> Script registry edits to quickly apply your preferred system settings without manually clicking through menus.<ul>
+<li>Apply full setup with one script - no need to reconfigure</li>
+<li>Set Explorer preferences like showing file extensions or hidden files, configure Taskbar behaviour.</li>
+<li>Preconfigure settings for common tools - set Git Bash as your default terminal or configure Notepad ++ as your default text editor.</li>
+<li>Create a repeatable setup for multiple devices - helpful if using both a desktop and laptop or using virtual machines.</li>
+</ul>
+</li>
+<li><strong>Understand How Software is configured</strong> Many Apps sotre their settings in the registry. Knowing how it works helps you troubleshoot and fix odd software behaviour.<ul>
+<li>Fix Issues like default browser or app associations changing unexpectedly.</li>
+<li>Tweak app-specific settings not available in the GUI like disabling popups or changing default save paths.</li>
+<li>Investigate and clean up leftover registry entries from uninstalled software that is slowing down the system or causing conflicts.</li>
+</ul>
+</li>
+</ul>
+<h3 id="heading-3">Pro-Tip:</h3>
+<p>Always back up the registry before making changes, unless you like living on the edge (or love re-installing windows) </p><h2 class="post-heading" id="heading-4">File Systems and Permissions</h2>
+<p>Windows NTFS includes a rich permission model. Understanding access control lists (ACLs), inheritance, and file ownership can:</p><ul>
+<li>Help you manage secure file sharing</li>
+<li>Prevent frustrating permission errors</li>
+<li>Create cleaner automated scripts</li>
+</ul>
+<h2 class="post-heading" id="heading-5">File Systems and Permissions (a.k.a NTFS and its bag of tricks)</h2>
+<p>NTFS permissions are like social dynamics at work - confusing, hierarchical, and often broken.
+Learn how to:</p><ul>
+<li>Set ACLs (Access Control Lists) like a boss.</li>
+<li>Stop fighting the "Access Denied" monster.</li>
+<li>Script reliable file operations in environments where permissions matter.</li>
+</ul>
+<p>NTFS (New Technology File System) is more than just how your files are stored - it's also how access is controlled, shared, and sometimes denied.</p><ul>
+<li>Set file and folder permissions. Use <strong>Access Control Lists (ACLs)</strong> to manage who (or what) can read, write, modify, or execute files. You can securely share folders between user accounts or devices, lockdown sensitive files like local config files, SSH keys or database folders to avoid accidental deletion.</li>
+<li>Understand permission inheritance, ownership and effective permissions to troubleshoot issues. You can move, edit,delete files in protected folders.</li>
+<li>Automate tasks like copying, moving or deleting files. Create a script that backs up project folders to external dirve or cloud every night.</li>
+</ul>
+<h3 id="heading-6">Pro Tip:</h3>
+<p>When writing automation scripts, always test them in a non-critical folder first — especially when deleting or modifying files. One wrong permission setting or path mistake can wipe out important data.</p><h2 class="post-heading" id="heading-7">Processes, Threads, and Background Services</h2>
+<p>There's always something running the background- not just your anxiety. From system processes to background services, your machine is always doing things behind the scenes.</p><ul>
+<li>Check whats using your resources. Use <strong>Task Manager</strong> or <strong>Resource Monitor</strong> to see which apps are eating your CPU, RAM, or disk - great for spotting rogue apps slowing things down. Your browser eating 2GB of RAM with 15 tabs open, or background <strong>Node.js server</strong> consumping CPU when should be idle.</li>
+<li>Manage background services like <strong>services.msc</strong> to start,stop or disable sytstem services that you don't need - especially ones that run at startup and drain performance. Disable services like Fax, Print Pooler, Xbox Game Bar Services that add no value but might be running in the background.    </li>
+<li>Take full control with <strong>Powershell</strong> with <code>Get-Process</code> and <code>Get-Service</code> to inspect and manage everything from killing processes to scripting service restarts. Automate a script that starts local development services (eg: <strong>Docker</strong>, <strong>MySQL</strong>, <strong>Apache</strong>) when your system boots up.</li>
+</ul>
+<h3 id="heading-8">Pro Tip:</h3>
+<p>Don’t just kill a process — figure out why it’s misbehaving. Use PowerShell or Resource Monitor to track memory leaks, runaway CPU usage, or services that restart themselves after you’ve stopped them.</p><h2 class="post-heading" id="heading-9">Task Management and System Monitoring</h2>
+<p>Your system is trying to tell you what's happening - you just need to know where to look. Windows comes with a powerful set of monitoring toos that help track performance, spot bottlenecks and troubleshoot.</p><ul>
+<li><strong>Performance Monitor (perfmon)</strong>
+Track your systems resource usage in detail - monitoring CPU, memmory, disk and network. You can monitor how your local build scripts or Docker containers are impacting system performance during development.</li>
+<li><strong>Event Viewer</strong>
+Detailed logbook of everything your system does - startup warnings to app crashes. Catch crash logs from failing or misbehaving tools or services.</li>
+<li><strong>Reliability Monitor</strong>
+A clear time line of system stability and failures - perfect for stopping recurring issues. Identify if a driver update or app install is causing instability or random restarts.</li>
+<li><strong>Set up alerts and triggers</strong>
+Use Performance Monitor alerts to get notified when your system corsses certain thresholds. Get alerted when your CPU spikes over 90% or available memory drops too low - useful during heavy development or testing sessions.</li>
+</ul>
+<h3 id="heading-10">Pro Tip:</h3>
+<p>Check <strong>Task Manager &gt; Startup tab</strong> regulary and disable apps you don't need launching at boot. A cleaner startup = faster boot times and fewer background apps hogging resources.</p><h2 class="post-heading" id="heading-11">Event Logging and Diagnostics</h2>
+<p>Most people treat logs like unread terms and conditions. When things go wrong - crashes, slowdowns, weird errors - logs are where the answers live.</p><ul>
+<li><p><strong>Event Viewer</strong>
+Troubleshoot app crashes, update failures, hardware errors and login events. <strong>Event Viewer &gt; Windows Logs &gt; Application/System</strong></p></li>
+<li><p><strong>Powershell</strong>
+Use <code>Get-EventLog</code> or <code>Get-WinEvent</code> to filter, extract, or even automate log analysis. Create a script to pull critical errors from the past 24 hours - handy for spotting issues before they become problems.</p></li>
+<li><p><strong>WMI Queries: Deep Diagnostics</strong>
+Windows Management Instrumentation (WMI) gathers detailed hardware and system-level data. Query for disk health, system uptime, or network adapter status - great for diagnosing issues that don't leave obvious traces in Event Viewer.</p></li>
+</ul>
+<h3 id="heading-12">Pro Tip:</h3>
+<p>Set up a scheduled task to log key system info (eg CPU usage, error logs, service failures)to a file daily - so when something goes wrong, you already have the timeline.</p><h2 class="post-heading" id="heading-13">CMD, PowerShell, and Windows Terminal</h2>
+<p>Every terminal has its purpose- kowing the difference helps pick the right tool for the job.</p><ul>
+<li><p><strong>CMD</strong>
+Lightweight, fast, and great for running simple commands or batch scripts. Quickly navigate folders, run legacy scripts, or quick file operations like <code>xcopy</code>, <code>ping</code>, <code>ipconfig</code>.</p></li>
+<li><p><strong>Powershell</strong>
+Powerful, object-based scripting language. Write complex automation scripts, manage windows services, edit registry entries, or perform system wide changes - all in a single command.</p></li>
+<li><p><strong>Windows Terminal</strong>
+Sleek interface that combines <strong>CMD, Powershell, WSL(Windows Subsysem for Linux)</strong> and more - all in one tabbed environment. Switch between Powershell, Linux Bash, Git Bash from one window. Customize shell experience with themes, profiles, and keyboard shortcuts.</p></li>
+</ul>
+<h3 id="heading-14">Pro Tip:</h3>
+<p>On <strong>Windows 10</strong>, you need to manually install Windows Terminal. How to setup:</p><ol>
+<li>Install Windows Terminal from the <strong>Microsoft Store</strong> (Just search "Windows Terminal")</li>
+<li>Once installed, open the Start Menu, find windows terminal, right-click it, <strong>Pin to Taskbar</strong> for quick access.</li>
+<li>Launch it and click dropdown &gt; <strong>Settings</strong></li>
+<li>In the startup section.<ul>
+<li>Set default profile</li>
+<li>Launch on Machine startup if desired.</li>
+</ul>
+</li>
+</ol>
+<h2 class="post-heading" id="heading-15">File and System Commands Every Developer Should Know</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What It Does</th>
+<th>Best Use Case</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cd</code></td>
+<td>Change the current directory</td>
+<td>Navigate between folders in the terminal</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>List the contents of a directory</td>
+<td>Quickly view files and folders in a directory</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>Copy files from one location to another</td>
+<td>Simple file copying tasks</td>
+</tr>
+<tr>
+<td><code>xcopy</code></td>
+<td>Copy files and directories (including subfolders)</td>
+<td>Copying larger folders with more control</td>
+</tr>
+<tr>
+<td><code>robocopy</code></td>
+<td>Advanced file copy utility with retry and resume options</td>
+<td>Reliable backups and syncing large/multiple folders</td>
+</tr>
+<tr>
+<td><code>tasklist</code></td>
+<td>Display a list of all running processes</td>
+<td>Check what’s running or using system resources</td>
+</tr>
+<tr>
+<td><code>taskkill</code></td>
+<td>Terminate running processes</td>
+<td>Kill unresponsive programs or background tasks</td>
+</tr>
+<tr>
+<td><code>schtasks</code></td>
+<td>Create, modify, or delete scheduled tasks</td>
+<td>Automate scripts to run at startup, daily, or specific times</td>
+</tr>
+<tr>
+<td><code>netstat</code></td>
+<td>Show active network connections and ports</td>
+<td>Check open ports or detect suspicious network activity</td>
+</tr>
+<tr>
+<td><code>ipconfig</code></td>
+<td>Display network adapter IP configuration</td>
+<td>Diagnose network issues or get your local IP address</td>
+</tr>
+<tr>
+<td><code>ping</code></td>
+<td>Test connectivity to another device or website</td>
+<td>Check if a server or site is reachable</td>
+</tr>
+<tr>
+<td><code>tracert</code></td>
+<td>Show the route packets take to reach a destination</td>
+<td>Diagnose network latency or routing issues</td>
+</tr>
+<tr>
+<td><code>whoami</code></td>
+<td>Show the current user account</td>
+<td>Confirm which user or permission context you're operating under</td>
+</tr>
+<tr>
+<td><code>net user</code></td>
+<td>View or manage user accounts</td>
+<td>Create users or reset passwords</td>
+</tr>
+<tr>
+<td><code>net localgroup</code></td>
+<td>View or manage local user groups</td>
+<td>Add users to administrator or custom roles</td>
+</tr>
+<tr>
+<td><code>reg query</code></td>
+<td>Read values from the Windows Registry</td>
+<td>Check specific system or app settings</td>
+</tr>
+<tr>
+<td><code>reg add</code></td>
+<td>Add or modify registry keys or values</td>
+<td>Apply configuration changes via script</td>
+</tr>
+<tr>
+<td><code>reg delete</code></td>
+<td>Remove registry keys or values</td>
+<td>Clean up old entries or revert config changes</td>
+</tr>
+<tr>
+<td><code>powercfg</code></td>
+<td>Configure power settings and generate power reports</td>
+<td>Optimize battery or troubleshoot sleep issues</td>
+</tr>
+<tr>
+<td><code>sfc</code></td>
+<td>Scan and repair system files</td>
+<td>Fix corrupted system files causing strange behavior</td>
+</tr>
+<tr>
+<td><code>chkdsk</code></td>
+<td>Scan disk for errors and fix file system issues</td>
+<td>Check disk health or fix drive errors</td>
+</tr>
+<tr>
+<td><code>DISM</code></td>
+<td>Repair system image or manage Windows features</td>
+<td>Advanced repair if <code>sfc</code> doesn’t fix system issues</td>
+</tr>
+<tr>
+<td><code>wmic</code></td>
+<td>Query system hardware/software info</td>
+<td>Quickly retrieve system details like model, OS, drive status</td>
+</tr>
+<tr>
+<td><code>choco install &lt;tool&gt;</code></td>
+<td>Install software via Chocolatey package manager</td>
+<td>Scripted, fast installs for tools like Git, Node.js, VS Code</td>
+</tr>
+</tbody></table>
+<h2 class="post-heading" id="heading-16">Scripting Tools Brakdown</h2>
+<p>Theres more than one way to automate a task on Windows - the key is knowing which tool to use for which job. Here's a practical breakdown.</p><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What It’s Good For</th>
+<th>Notes / Best Use Case</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Batch (.bat)</strong></td>
+<td>Simple file operations, quick automation scripts</td>
+<td>Great for launching apps, copying files, or legacy environments</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>Full-fledged scripting, system automation, config management</td>
+<td>Object-based, deeply integrated with Windows — your default go-to</td>
+</tr>
+<tr>
+<td><strong>VBScript / WSH</strong></td>
+<td>Legacy automation scripts in older enterprise systems</td>
+<td>Still seen in corporate environments; useful for maintaining old setups</td>
+</tr>
+<tr>
+<td><strong>WMI (with PowerShell)</strong></td>
+<td>System/hardware-level queries and diagnostics</td>
+<td>Access deep system info (e.g., temperature sensors, drive health)</td>
+</tr>
+<tr>
+<td><strong>Task Scheduler</strong></td>
+<td>Timed or event-based task automation</td>
+<td>Automate backup scripts, log collectors, app launchers</td>
+</tr>
+<tr>
+<td><strong>Group Policy Scripts</strong></td>
+<td>System-wide settings and startup/login scripts</td>
+<td>Best for managing multiple machines or enforcing IT policies</td>
+</tr>
+<tr>
+<td><strong>JScript (via WSH)</strong></td>
+<td>JavaScript-style scripting on Windows</td>
+<td>Obscure but still used in legacy enterprise automation</td>
+</tr>
+<tr>
+<td><strong>Python + pywin32 / psutil</strong></td>
+<td>Advanced automation, system control, even GUI automation</td>
+<td>Cross-platform, modern alternative for serious scripting workflows</td>
+</tr>
+<tr>
+<td><strong>WSL (Windows Subsystem for Linux)</strong></td>
+<td>Bash scripting and Linux tools on Windows</td>
+<td>Perfect for devs working in cross-platform or container environments</td>
+</tr>
+</tbody></table>
+<h3 id="heading-17">Pro Tip:</h3>
+<p><strong>Combine Task Scheduler + PowerShell scripts</strong> for robust, hands-free automation — daily backups, startup scripts, or service monitoring routines that work in the background.</p><h2 class="post-heading" id="heading-18">Final Thoughts</h2>
+<p>Scripting and Windows internals aren't just tools for sysadmins locked away in server rooms  - they are a developer's secret weapon for efficiency, control, and system mastery. The more you understand the environment you work on, the more productive and capable you become.</p><h2 class="post-heading" id="heading-19">Recommended Learning Resources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/terminal/"><strong>Windows Terminal on Microsoft Docs</strong></a> – Setup, customization, and profile management.</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/"><strong>PowerShell Documentation</strong></a> – The official source for cmdlets, scripting, and modules.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"><strong>Windows Command Line Reference</strong></a> – For every CMD and legacy command.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"><strong>Task Scheduler Documentation</strong></a> – Learn how to automate events and scheduled tasks.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmi-start-page"><strong>WMI Reference</strong></a> – For deep system diagnostics and automation.</li>
+<li><a href="https://chocolatey.org/"><strong>Chocolatey</strong></a> – The package manager every Windows dev should be using.</li>
+<li><a href="https://learn.microsoft.com/en-us/sysinternals/"><strong>Sysinternals Suite</strong></a> – Advanced tools like Process Explorer, Autoruns, and more.</li>
+</ul>
+<h2 class="post-heading" id="heading-20">System Developer Roles</h2>
+<ul>
+<li><strong>Automation Engineer</strong></li>
+<li><strong>Infrastructure Developer</strong></li>
+<li><strong>Platform Engineer</strong></li>
+<li><strong>DevOps Engineer</strong></li>
+<li><strong>Tooling/Developer Experience (DevEx) Engineer</strong></li>
+<li><strong>Internal Systems Devleoper</strong></li>
+<li><strong>Endpoint/Configuration Engineer</strong></li>
+<li><strong>Systems Integration Developer</strong></li>
+</ul>
+<h2 class="post-heading" id="heading-21">Pathway</h2>
+<ol>
+<li><p><strong>Foundations - Know Your System</strong></p><ul>
+<li>Windows Command Line</li>
+<li>Powershell</li>
+</ul>
+</li>
+<li><p><strong>Scripting and Automation</strong></p><ul>
+<li>Powershell Scripting</li>
+<li>Python Automation</li>
+</ul>
+</li>
+<li><p><strong>Systems Management and Diagnostics</strong></p><ul>
+<li>Microsoft Docs</li>
+<li>Admin/System Maintenance Courses</li>
+</ul>
+</li>
+<li><p><strong>Tooling, Integration and Cross-Platform</strong></p><ul>
+<li>Auto-backup Sysyem Script</li>
+<li>System diagnostic report generator</li>
+<li>PowerShell-based tool installer and setup script</li>
+</ul>
+</li>
+<li><p><strong>Scaling and Enterprise Concepts</strong></p><ul>
+<li>Windows Admin Center</li>
+<li>Azure Automation</li>
+<li>DevOPs/Infrastructure as Code Fundamentals</li>
+</ul>
+</li>
+</ol>
+<h2 class="post-heading" id="heading-22">Certifications</h2>
+<ul>
+<li><strong>Microsoft Certified: Windows Client/Endpoint Administrator Associate</strong></li>
+<li><strong>CompTIA A+ /Network + / Security+</strong></li>
+<li><strong>Powershell Certification</strong></li>
+<li><strong>Microsoft Certified: Azure Administrator Associate</strong></li>
+<li><strong>DevOps Foundation / Practicioner Certifications</strong></li>
+</ul>
+ <!-- Main blog post content -->
+                    </article>
+                </main>
+                <footer class="site-footer">
+                    <div class="footer-left">
+                        <h4>Contact</h4>
+                        <a href="mailto:sjr.dev@protonmail.com" class="email-link" aria-label="Send an email to Sammy John Rawlinson at sjr.dev@protonmail.com">
+                            <i class="fas fa-envelope"></i> sjr.dev@protonmail.com
+                        </a>
+                    </div>
+                    <div class="footer-right">
+                        <h4>Follow</h4>
+                        <div class="social-links">
+                            <a href="https://x.com/nabu_tech" target="_blank" aria-label="Follow us on Twitter">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="https://www.linkedin.com/in/sammyjohnrawlinson/" target="_blank" aria-label="Follow us on LinkedIn">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/Sammy-John" target="_blank" aria-label="Follow us on GitHub">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <div class="footer-address">
+                            <p>&copy; 2024</p>
+                            <div class="logo-container">
+                                <div class="logo-static" aria-hidden="true"></div>
+                                <p class="logo-text-static">
+                                    <span>e</span><span>k</span><span>N</span><span>a</span><span>b</span><span>u</span>
+                                </p>
+                            </div>
+                            <p>All Rights Reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <script src="../scripts.js"></script>
+        </body>
+        </html>
+    

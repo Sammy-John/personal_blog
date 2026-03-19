@@ -1,6 +1,6 @@
 ---
 title: "My Journey in Software Development: Year One - The Beginning"
-date: "2024-10-15"
+date: "2024-10-13"
 summary: "The beginning of my journey in Software Development."
 image: "images/year-one-journey.webp" 
 ---
